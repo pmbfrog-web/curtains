@@ -1,11 +1,196 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My GitHub Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Photo Album Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wood: #5d4037;
+            --burlap: #d7ccc8;
+        }
+
+        body { 
+            font-family: 'Special Elite', cursive; 
+            background-color: #aed581;
+            background-image: radial-gradient(#8bc34a 2px, transparent 2px);
+            background-size: 40px 40px;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; overflow-x: hidden;
+        }
+
+        .market-container { 
+            background: var(--burlap);
+            padding: 25px; border-radius: 10px; 
+            box-shadow: 0 10px 0 #8d6e63, 0 20px 40px rgba(0,0,0,0.2); 
+            max-width: 900px; width: 95%; position: relative; 
+            border: 12px solid var(--wood); z-index: 5;
+        }
+
+        /* --- THE CHASE ANIMATION --- */
+        .chase-track { position: relative; height: 60px; margin-bottom: 10px; width: 100%; overflow: hidden; }
+        .actor { position: absolute; width: 50px; height: 50px; bottom: 0; }
+        @keyframes parade-chase {
+            0% { transform: translateX(-150%) scaleX(1); }
+            48% { transform: translateX(800%) scaleX(1); }
+            50% { transform: translateX(800%) scaleX(-1); }
+            98% { transform: translateX(-150%) scaleX(-1); }
+            100% { transform: translateX(-150%) scaleX(1); }
+        }
+        .cow { z-index: 2; animation: parade-chase 12s linear infinite; }
+        .farmer { z-index: 3; animation: parade-chase 12s linear infinite; animation-delay: -0.5s; }
+
+        h1 { font-family: 'Cherry Bomb One', cursive; text-align: center; color: var(--wood); font-size: 2rem; margin: 0; }
+
+        /* --- GRID LAYOUT FOR 8 PHOTOS --- */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-slot {
+            background: white;
+            border: 2px solid var(--wood);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .family-img { 
+            width: 100%; 
+            height: 120px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+            margin-bottom: 8px;
+            background: #eee; /* Placeholder color */
+        }
+
+        .drop-box {
+            min-height: 40px;
+            background: rgba(0,0,0,0.05);
+            border: 2px inset var(--wood);
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .word-bank {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            padding-top: 15px; border-top: 2px solid var(--wood);
+        }
+
+        .word-card {
+            background: #fff; color: var(--wood); padding: 8px 12px;
+            border-radius: 4px; cursor: grab; border: 2px solid var(--wood);
+            box-shadow: 2px 2px 0 var(--wood); font-weight: bold; font-size: 0.9rem;
+        }
+
+        button#submit-btn {
+            width: 100%; padding: 15px; background: var(--wood); color: white;
+            border: none; border-radius: 5px; font-size: 1.2rem; cursor: pointer;
+            font-family: 'Cherry Bomb One', cursive; margin-top: 15px;
+        }
+
+        .secret-reveal {
+            background: gold; color: var(--wood); padding: 15px 30px;
+            font-size: 28px; border-radius: 50px; display: inline-block;
+            font-weight: 900; margin-top: 15px; border: 4px solid white;
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello World!</h1>
-    <p>Welcome to my new website hosted on GitHub Pages.</p>
+
+<div class="market-container">
+    <h1>FAMILY ALBUM</h1>
+
+    <div class="chase-track">
+        <div class="actor cow">
+            <svg viewBox="0 0 100 60"><rect x="20" y="20" width="50" height="30" rx="10" fill="white" stroke="black" stroke-width="2"/><circle cx="25" cy="25" r="5" fill="black"/><circle cx="45" cy="40" r="7" fill="black"/><circle cx="60" cy="30" r="4" fill="black"/><rect x="70" y="10" width="15" height="20" rx="5" fill="white" stroke="black" stroke-width="2"/><circle cx="80" cy="15" r="2" fill="black"/><rect x="25" y="50" width="5" height="8" fill="black"/><rect x="60" y="50" width="5" height="8" fill="black"/></svg>
+        </div>
+        <div class="actor farmer">
+            <svg viewBox="0 0 100 100"><path d="M20 50 Q50 20 80 50" fill="#f1c40f" stroke="#d4ac0d" stroke-width="2"/><circle cx="50" cy="60" r="12" fill="#ffdbac"/><rect x="40" y="72" width="20" height="20" fill="#2980b9"/><path d="M40 75 L25 65 M60 75 L75 65" stroke="#ffdbac" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+    </div>
+
+    <div class="quiz-grid">
+        <div class="photo-slot"><img src="img1.jpg" alt="Grandpa" class="family-img"><div class="drop-box" id="slot-1" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img2.jpg" alt="Sister" class="family-img"><div class="drop-box" id="slot-2" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img3.jpg" alt="Aunt" class="family-img"><div class="drop-box" id="slot-3" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img4.jpg" alt="Family Pet" class="family-img"><div class="drop-box" id="slot-4" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img5.jpg" alt="Dad" class="family-img"><div class="drop-box" id="slot-5" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img6.jpg" alt="ME" class="family-img"><div class="drop-box" id="slot-6" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img7.jpg" alt="Grandma" class="family-img"><div class="drop-box" id="slot-7" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+        <div class="photo-slot"><img src="img8.jpg" alt="Lil Brother" class="family-img"><div class="drop-box" id="slot-8" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+    </div>
+
+    <div class="word-bank" id="word-bank" ondrop="drop(event)" ondragover="allowDrop(event)">
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w1">GRANDPA</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w2">SISTER</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w3">AUNT</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w4">FAMILY PET</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w5">DAD</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w6">ME</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w7">GRANDMA</div>
+        <div class="word-card" draggable="true" ondragstart="drag(event)" id="w8">LIL BROTHER</div>
+    </div>
+
+    <button type="button" id="submit-btn" onclick="checkAll()">VERIFY FAMILY</button>
+    <div id="results" style="text-align: center;"></div>
+</div>
+
+<script>
+    const answerKey = {
+        "slot-1": "GRANDPA",
+        "slot-2": "SISTER",
+        "slot-3": "AUNT",
+        "slot-4": "FAMILY PET",
+        "slot-5": "DAD",
+        "slot-6": "ME",
+        "slot-7": "GRANDMA",
+        "slot-8": "LIL BROTHER"
+    };
+
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    function drop(ev) {
+        ev.preventDefault();
+        var data = ev.dataTransfer.getData("text");
+        var target = ev.target;
+        if (target.classList.contains('word-card')) {
+            target.parentNode.appendChild(document.getElementById(data));
+        } else {
+            ev.currentTarget.appendChild(document.getElementById(data));
+        }
+    }
+
+    function checkAll() {
+        let correctCount = 0;
+        for (let [slotId, correctWord] of Object.entries(answerKey)) {
+            const slot = document.getElementById(slotId);
+            if (slot.children.length > 0 && slot.children[0].innerText.trim() === correctWord) {
+                correctCount++;
+            }
+        }
+
+        if (correctCount === 8) {
+            document.getElementById('results').innerHTML = `<div class="secret-reveal">LASAGNA</div>`;
+        } else {
+            alert(`You matched ${correctCount} out of 8 photos!`);
+        }
+    }
+
+    window.onload = () => {
+        const bank = document.getElementById('word-bank');
+        for (let i = bank.children.length; i >= 0; i--) {
+            bank.appendChild(bank.children[Math.random() * i | 0]);
+        }
+    };
+</script>
 </body>
 </html>
-
